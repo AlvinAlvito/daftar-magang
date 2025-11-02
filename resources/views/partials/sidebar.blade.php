@@ -1,14 +1,7 @@
 <nav>
     <div class="logo-name">
-        <div class="logo-image">
-            <img src="/images/logo.png" alt="">
-        </div>
         <span class="logo_name">
-            @if (session('role'))
-                {{ ucfirst(session('role')) }}
-            @else
-                Dashboard
-            @endif
+            <img width="200px" src="/images/logo.png" alt="">
         </span>
     </div>
 
@@ -33,19 +26,13 @@
                 </li>
 
                 <li>
-                    <a href="{{ route('admin.index') }}#pendaftar"
-                        class="{{ Request::is('admin/pendaftar') ? 'active' : '' }}">
+                    <a href="{{ route('admin.applicants.index') }}"
+                        class="{{ Request::is('admin/pendaftar*') ? 'active' : '' }}">
                         <i class="uil uil-users-alt"></i>
                         <span class="link-name">Data Pendaftar</span>
                     </a>
                 </li>
 
-                <li>
-                    <a href="{{ route('admin.index') }}#profil"
-                        class="{{ Request::is('admin/profil') ? 'active' : '' }}">
-                        <i class="uil uil-user"></i>
-                        <span class="link-name">Profil Admin</span>
-                    </a>
                 </li>
             @endif
 

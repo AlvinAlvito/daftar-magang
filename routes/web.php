@@ -34,7 +34,7 @@ Route::post('/', function (Request $request) {
     $password = $request->password;
 
     // ===== Admin manual (statis) =====
-    if ($username === 'admin' && $password === 'inventaris123') {
+    if ($username === 'admin' && $password === 'admin') {
         session([
             'role'     => 'admin',
             'is_admin' => true,
@@ -112,10 +112,6 @@ use App\Http\Controllers\Admin\AkunPegawaiController;
 use App\Http\Controllers\Admin\AkunPimpinanController;
 use App\Http\Controllers\Admin\SuratAdminController;
 
-Route::get('/admin', function () {
-    if (!session('is_admin')) return redirect('/');
-    return app(AdminDashboardController::class)->index();
-})->name('admin.index');
 
 /*
 |--------------------------------------------------------------------------
@@ -165,23 +161,26 @@ Route::post('/user/feedback', [UserFeedbackController::class, 'store'])
 /* =========================
 |  ADMIN: Moderasi Feedback
 |========================= */
-Route::get('/admin/feedback', function () {
-    if (!session('is_admin')) return redirect('/');
-    return app(AdminFeedbackController::class)->index();
-})->name('admin.feedback.index');
+use App\Http\Controllers\Admin\FeedbackController;
 
-Route::put('/admin/feedback/{id}/approve', function ($id) {
-    if (!session('is_admin')) return redirect('/');
-    return app(AdminFeedbackController::class)->approve($id);
-})->name('admin.feedback.approve');
+Route::get('/admin/feedback', [FeedbackController::class, 'index'])->name('admin.feedback.index');
+Route::put('/admin/feedback/{id}/approve', [FeedbackController::class, 'approve'])->name('admin.feedback.approve');
+Route::put('/admin/feedback/{id}/reject', [FeedbackController::class, 'reject'])->name('admin.feedback.reject');
+Route::delete('/admin/feedback/{id}', [FeedbackController::class, 'destroy'])->name('admin.feedback.destroy');
 
-Route::put('/admin/feedback/{id}/reject', function ($id) {
-    if (!session('is_admin')) return redirect('/');
-    return app(AdminFeedbackController::class)->reject($id);
-})->name('admin.feedback.reject');
 
-Route::delete('/admin/feedback/{id}', function ($id) {
+Route::get('/admin', function () {
     if (!session('is_admin')) return redirect('/');
-    return app(AdminFeedbackController::class)->destroy($id);
-})->name('admin.feedback.destroy');
+    return app(\App\Http\Controllers\Admin\DashboardController::class)->index(request());
+})->name('admin.index');
 
+use App\Http\Controllers\Admin\ApplicantController as AdminApplicantController;
+
+Route::get('/admin/pendaftar', [AdminApplicantController::class, 'index'])
+    ->name('admin.applicants.index');
+
+Route::put('/admin/pendaftar/{id}/status', [AdminApplicantController::class, 'updateStatus'])
+    ->name('admin.applicants.status');
+
+Route::delete('/admin/pendaftar/{id}', [AdminApplicantController::class, 'destroy'])
+    ->name('admin.applicants.destroy');

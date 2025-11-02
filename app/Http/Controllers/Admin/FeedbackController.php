@@ -8,18 +8,37 @@ use Illuminate\Http\Request;
 
 class FeedbackController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Ambil feedback per status untuk moderasi cepat
-        $pending  = Feedback::with('user')->where('status','pending')->latest()->get();
-        $approved = Feedback::with('user')->where('status','approved')->latest()->get();
-        $rejected = Feedback::with('user')->where('status','rejected')->latest()->get();
+        if (!session('is_admin')) return redirect('/');
 
-        return view('admin.feedback.index', compact('pending','approved','rejected'));
+        $status = $request->get('status'); // null|pending|approved|rejected
+        $q      = $request->get('q');
+
+        $items = Feedback::with('user')
+            ->when($status, fn($w) => $w->where('status', $status))
+            ->when($q, fn($w) => $w->where(function($x) use ($q) {
+                $x->where('content', 'like', "%$q%")
+                  ->orWhereHas('user', fn($u) => $u->where('name', 'like', "%$q%"));
+            }))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        // counts untuk chip
+        $countAll      = Feedback::count();
+        $countPending  = Feedback::where('status','pending')->count();
+        $countApproved = Feedback::where('status','approved')->count();
+        $countRejected = Feedback::where('status','rejected')->count();
+
+        return view('admin.feedback.index', compact(
+            'items','status','q','countAll','countPending','countApproved','countRejected'
+        ));
     }
 
     public function approve($id)
     {
+        if (!session('is_admin')) return redirect('/');
         $fb = Feedback::findOrFail($id);
         $fb->update(['status' => 'approved']);
         return back()->with('ok', 'Feedback disetujui.');
@@ -27,6 +46,7 @@ class FeedbackController extends Controller
 
     public function reject($id)
     {
+        if (!session('is_admin')) return redirect('/');
         $fb = Feedback::findOrFail($id);
         $fb->update(['status' => 'rejected']);
         return back()->with('ok', 'Feedback ditolak.');
@@ -34,8 +54,8 @@ class FeedbackController extends Controller
 
     public function destroy($id)
     {
-        $fb = Feedback::findOrFail($id);
-        $fb->delete();
+        if (!session('is_admin')) return redirect('/');
+        Feedback::findOrFail($id)->delete();
         return back()->with('ok', 'Feedback dihapus.');
     }
 }
