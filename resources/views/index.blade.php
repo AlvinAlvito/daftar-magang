@@ -53,7 +53,7 @@
             <div class="col-lg-12">
               <nav class="navbar navbar-expand-lg">
                 <a class="navbar-brand" href="index.html">
-                  <img src="assets/images/logo/logo.svg" alt="Logo" />
+                  <img width="200px" src="/assets/images/logo/logo.png" alt="Logo" />
                 </a>
                 <button
                   class="navbar-toggler"
@@ -100,7 +100,7 @@
                   <a
                     class="main-btn"
                     data-scroll-nav="0"
-                    href="https://uideck.com/templates/basic/"
+                    href="/login"
                     rel="nofollow"
                   >
                     Login
@@ -430,7 +430,7 @@
                 data-wow-delay="0.2s"
               >
                 <a class="logo" href="javascript:void(0)">
-                  <img src="assets/images/logo/logo.svg" alt="logo" />
+                  <img width="200px" src="/assets/images/logo/logo.png" alt="logo" />
                 </a>
                 <p class="text">
                   Sistem informasi pendaftaran magang untuk mendukung peningkatan kompetensi SDM di lingkungan BPSDM Provinsi Sumatera Utara. Transparan, akuntabel, dan mudah digunakan.
@@ -529,8 +529,7 @@
               <div class="copyright d-sm-flex justify-content-between">
                 <div class="copyright-content">
                   <p class="text">
-                    Designed and Developed by
-                    <a href="https://uideck.com" rel="nofollow">UIdeck</a>
+                    copyright &copy; 2024 BPSDM Provinsi Sumatera Utara. All Rights Reserved.
                   </p>
                 </div>
                 <!-- copyright content -->

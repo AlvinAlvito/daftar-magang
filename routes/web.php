@@ -3,12 +3,18 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
+
+
+Route::get('/', function () {
+    return view('index');
+})->name('index');
 // ===================
 // Halaman Login
 // ===================
-Route::get('/', function () {
+Route::get('/login', function () {
     return view('login'); // landing page + modal login
 })->name('login');
+
 
 // ===================
 // Proses Login Manual (update: admin statis, pimpinan & pegawai pakai NIP + password DB)
