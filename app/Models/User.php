@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
@@ -11,34 +11,23 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $fillable = [
-        'name','email','password','role','nip','jabatan'
+        'name', 'email', 'password', 'role',
     ];
 
     protected $hidden = [
-        'password','remember_token',
+        'password', 'remember_token',
     ];
 
-    // Profiles
-    public function pegawaiProfile() {
-        return $this->hasOne(PegawaiProfile::class, 'user_id');
+    // Relasi
+    public function profile() {
+        return $this->hasOne(UserProfile::class);
     }
 
-    public function pimpinanProfile() {
-        return $this->hasOne(PimpinanProfile::class, 'user_id');
+    public function internshipApplications() {
+        return $this->hasMany(InternshipApplication::class);
     }
 
-    // Surat sebagai pegawai (pengaju)
-    public function suratDiajukan() {
-        return $this->hasMany(SuratPerjalananDina::class, 'pegawai_id');
-    }
-
-    // Surat sebagai pimpinan (approver)
-    public function suratDiverifikasi() {
-        return $this->hasMany(SuratPerjalananDina::class, 'pimpinan_id');
-    }
-
-    // Log aksi yang dilakukan user
-    public function logAksi() {
-        return $this->hasMany(LogAksi::class, 'user_id');
+    public function feedbacks() {
+        return $this->hasMany(Feedback::class);
     }
 }

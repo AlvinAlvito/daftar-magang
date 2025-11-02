@@ -8,12 +8,14 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 100);
-            $table->string('email', 100)->unique();
+            // Auth dasar
+            $table->string('name');
+            $table->string('email')->unique();
             $table->string('password');
-            $table->enum('role', ['pegawai', 'pimpinan', 'admin'])->default('pegawai');
-            $table->string('nip', 30)->nullable();
-            $table->string('jabatan', 100)->nullable();
+
+            // Role (saat ini hanya 'user'; admin manual via session)
+            $table->enum('role', ['user'])->default('user');
+
             $table->rememberToken();
             $table->timestamps();
         });
